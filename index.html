@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evento Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#00c73c',
+              primaryDark: '#009e30',
+              secondary: '#ffffff',
+              darkBg: '#09090b',
+              darkSurface: '#18181b',
+              darkBorder: '#27272a',
+              grayText: '#71717a',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #09090b;
+        color: #ffffff;
+      }
+      /* Custom Scrollbar */
+      .custom-scroll::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+      }
+      .custom-scroll::-webkit-scrollbar-track {
+          background: #18181b;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+          background: #3f3f46;
+          border-radius: 4px;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb:hover {
+          background: #00c73c;
+      }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(24, 24, 27, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      
+      .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .animate-shuffle {
+        animation: shuffle 0.4s ease-in-out infinite alternate;
+      }
+      @keyframes shuffle {
+        0% { transform: translateY(0) rotate(0deg) scale(1); box-shadow: 0 0 0 rgba(0,199,60,0); border-color: #262626; }
+        50% { transform: translateY(-5px) rotate(1deg) scale(1.02); box-shadow: 0 0 20px rgba(0,199,60,0.4); border-color: #00c73c; }
+        100% { transform: translateY(0) rotate(-1deg) scale(1); box-shadow: 0 0 0 rgba(0,199,60,0); border-color: #262626; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="h-screen overflow-hidden text-white">
+    <div id="root" class="h-full flex"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
